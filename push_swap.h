@@ -22,13 +22,28 @@ typedef struct s_node
 	int				index;
 	struct s_node	*next;
 	struct s_node	*prev;
-}	t_node;
+}				t_node;
 
 typedef struct s_stack
 {
-	int size;
-	t_node *top;
-	t_node *bottom;
-}	t_stack;
+	int			size;
+	t_node		*top;
+	t_node		*bottom;
+}				t_stack;
+
+typedef enum e_ope
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+}			t_ope;
 
 #endif

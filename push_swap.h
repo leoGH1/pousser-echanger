@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/02 14:47:10 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:01:45 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,26 @@ typedef enum e_ope
 	RRR
 }			t_ope;
 
-
+// instructions
 void	push(t_stack *src, t_stack *dst);
 void	swap(t_stack *x);
 void	rotate(t_stack *x);
 void	reverse_rotate(t_stack *x);
+
+// instructions wrapper
+void	pa(t_stack *a, t_stack *b);
+void	pb(t_stack *a, t_stack *b);
+void	sa(t_stack *a);
+void	sb(t_stack *b);
+void	ss(t_stack *a, t_stack *b);
+void	ra(t_stack *a);
+void	rb(t_stack *b);
+void	rr(t_stack *b);
+void	rra(t_stack *a);
+void	rrb(t_stack *b);
+void	rrr(t_stack *a, t_stack *b);
+
+int	is_input_valid(int argc, char *argv[]);
+t_stack *create_stack(int argc, char *argv[]);
 
 #endif

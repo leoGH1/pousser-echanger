@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   instructions_wrapper.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:49:36 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/02 18:56:15 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:44:21 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,17 +41,4 @@ void	ra(t_stack *a) // ajouter un compteur
 {
 	rotate(a);
 	ft_printf("ra\n");
-}
-
-void	rb(t_stack *b) // ajouter un compteur
-{
-	rotate(b);
-	ft_printf("rb\n");
-}
-
-void	rr(t_stack *a, t_stack *b) // ajouter un compteur
-{
-	rotate(a);
-	rotate(b);
-	ft_printf("rr\n");
 }

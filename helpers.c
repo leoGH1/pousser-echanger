@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:36:35 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/02 19:30:31 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/02 20:11:50 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	free_split(char **split)
 	i = 0;
 	while (split[i])
 	{
-		free(split[i])
+		free(split[i]);
 		i++;
 	}
 	free(split);

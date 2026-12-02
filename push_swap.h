@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/02 19:01:45 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:11:56 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ void	sb(t_stack *b);
 void	ss(t_stack *a, t_stack *b);
 void	ra(t_stack *a);
 void	rb(t_stack *b);
-void	rr(t_stack *b);
+void	rr(t_stack *a, t_stack *b);
 void	rra(t_stack *a);
 void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);

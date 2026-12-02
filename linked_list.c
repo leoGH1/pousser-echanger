@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   linked_list.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:44:24 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/02 19:03:49 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:11:43 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ t_node	*ft_new_node(int index, int value)
 {
 	t_node *new;
 
-	new = malloc(sizeof(t_node))
+	new = malloc(sizeof(t_node));
 	if (!new)
 		return (NULL);
 	new->index = index;

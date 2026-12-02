@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/02 14:43:05 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:47:10 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,28 @@ typedef struct s_node
 	int				index;
 	struct s_node	*next;
 	struct s_node	*prev;
-}	t_node;
+}				t_node;
 
 typedef struct s_stack
 {
-	int size;
-	t_node *top;
-	t_node *bottom;
-}	t_stack;
+	int			size;
+	t_node		*top;
+	t_node		*bottom;
+}				t_stack;
+
+typedef enum e_ope
+{
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+}			t_ope;
 
 #endif

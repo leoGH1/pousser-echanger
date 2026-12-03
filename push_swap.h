@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/02 20:11:56 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/03 23:07:11 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,13 @@ typedef struct s_stack
 	t_node		*top;
 	t_node		*bottom;
 }				t_stack;
+
+typedef struct s_bench
+{
+	int		count[11];
+	t_stack	order;
+}				t_bench;
+
 
 typedef enum e_ope
 {
@@ -65,7 +72,12 @@ void	rra(t_stack *a);
 void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
 
-int	is_input_valid(int argc, char *argv[]);
+int		is_input_valid(int argc, char *argv[]);
 t_stack *create_stack(int argc, char *argv[]);
+t_node	*ft_new_node(int index, int value);
+void	ft_stack_addback(t_stack *stack, t_node *node);
+void	ft_stack_clear(t_stack *stack);
+void	ft_init_bench(t_bench *bench);
+int		ft_bench_add_back(t_bench *bench, t_ope ope);
 
 #endif

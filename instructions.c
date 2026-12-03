@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   instructions.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:40:59 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/02 18:51:34 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/03 23:12:31 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,8 +79,10 @@ void	reverse_rotate(t_stack *x)
 	x->top = tmp;
 }
 
-void	pa(t_stack *a, t_stack *b) // ajouter un compteur
+void	pa(t_stack *a, t_stack *b, t_bench *bench)
 {
 	push(b, a);
+	if (bench)
+		ft_bench_add_back(bench, PA);
 	ft_printf("pa\n");
 }

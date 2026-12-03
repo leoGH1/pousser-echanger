@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/03 23:07:11 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/03 23:25:05 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,17 +60,17 @@ void	rotate(t_stack *x);
 void	reverse_rotate(t_stack *x);
 
 // instructions wrapper
-void	pa(t_stack *a, t_stack *b);
-void	pb(t_stack *a, t_stack *b);
-void	sa(t_stack *a);
-void	sb(t_stack *b);
-void	ss(t_stack *a, t_stack *b);
-void	ra(t_stack *a);
-void	rb(t_stack *b);
-void	rr(t_stack *a, t_stack *b);
-void	rra(t_stack *a);
-void	rrb(t_stack *b);
-void	rrr(t_stack *a, t_stack *b);
+void	pa(t_stack *a, t_stack *b, t_bench *bench);
+void	pb(t_stack *a, t_stack *b, t_bench *bench);
+void	sa(t_stack *a, t_bench *bench);
+void	sb(t_stack *b, t_bench *bench);
+void	ss(t_stack *a, t_stack *b, t_bench *bench);
+void	ra(t_stack *a, t_bench *bench);
+void	rb(t_stack *b, t_bench *bench);
+void	rr(t_stack *a, t_stack *b, t_bench *bench);
+void	rra(t_stack *a, t_bench *bench);
+void	rrb(t_stack *b, t_bench *bench);
+void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
 int		is_input_valid(int argc, char *argv[]);
 t_stack *create_stack(int argc, char *argv[]);

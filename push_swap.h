@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 14:27:25 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:35:47 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,16 @@ typedef struct s_opts
 	int	simple;
 	int	medium;
 	int	complex;
-	int	adaptative;
+	int	adaptive;
 	int	bench;
 }				t_opts;
+
+// bool
+typedef enum	s_bool
+{
+	FALSE,
+	TRUE
+}				t_bool;
 
 // instructions
 void	push(t_stack *src, t_stack *dst);

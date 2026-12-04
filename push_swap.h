@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/03 23:25:05 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:19:39 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,15 @@ typedef enum e_ope
 	RRB,
 	RRR
 }			t_ope;
+
+// options
+typedef struct s_opts {
+	int	simple,
+	int	medium,
+	int	complex,
+	int	adaptative,
+	int	bench,
+}				t_opts;
 
 // instructions
 void	push(t_stack *src, t_stack *dst);

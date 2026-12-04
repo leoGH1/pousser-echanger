@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 14:25:23 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:27:25 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,11 +59,11 @@ typedef enum e_ope
 // options
 typedef struct s_opts
 {
-	int	simple,
-	int	medium,
-	int	complex,
-	int	adaptative,
-	int	bench
+	int	simple;
+	int	medium;
+	int	complex;
+	int	adaptative;
+	int	bench;
 }				t_opts;
 
 // instructions

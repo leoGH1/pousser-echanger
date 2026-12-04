@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 17:11:16 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 17:42:48 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ typedef struct s_stack
 typedef struct s_bench
 {
 	int		count[11];
+	int		total_ops;
 	double	disorder;
 	t_opts2	strategy;
 	t_stack	order;
@@ -116,5 +117,7 @@ int		ft_bench_add_back(t_bench *bench, t_ope ope);
 int		parse_int(const char *s, int *out);
 t_bool	is_stack_sorted(t_stack *a);
 double	get_disorder(t_stack *s);
+void	ft_print_bench(t_bench *bench);
+void	ft_print_strat(t_bench *bench);
 
 #endif

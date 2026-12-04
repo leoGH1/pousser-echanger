@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 13:19:39 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:35:47 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,9 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+
+# define INT_MIN -2147483648
+# define INT_MAX 2147483647
 
 typedef struct s_node
 {
@@ -54,13 +57,21 @@ typedef enum e_ope
 }			t_ope;
 
 // options
-typedef struct s_opts {
-	int	simple,
-	int	medium,
-	int	complex,
-	int	adaptative,
-	int	bench,
+typedef struct s_opts
+{
+	int	simple;
+	int	medium;
+	int	complex;
+	int	adaptive;
+	int	bench;
 }				t_opts;
+
+// bool
+typedef enum	s_bool
+{
+	FALSE,
+	TRUE
+}				t_bool;
 
 // instructions
 void	push(t_stack *src, t_stack *dst);
@@ -88,5 +99,6 @@ void	ft_stack_addback(t_stack *stack, t_node *node);
 void	ft_stack_clear(t_stack *stack);
 void	ft_init_bench(t_bench *bench);
 int		ft_bench_add_back(t_bench *bench, t_ope ope);
+int		parse_int(const char *s, int *out);
 
 #endif

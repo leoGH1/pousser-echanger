@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 15:04:28 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:18:53 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ typedef struct s_opts
 }				t_opts;
 
 // bool
-typedef enum	s_bool
+typedef enum	e_bool
 {
 	FALSE,
 	TRUE

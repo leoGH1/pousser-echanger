@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 15:18:53 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 16:50:01 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,10 @@ void	rra(t_stack *a, t_bench *bench);
 void	rrb(t_stack *b, t_bench *bench);
 void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
+// sorting algorithms
+void	insertion_sort(t_stack *a, t_stack *b);
+
+
 int		is_input_valid(int argc, char *argv[]);
 t_stack *create_stack(int argc, char *argv[]);
 t_node	*ft_new_node(int index, int value);
@@ -101,5 +105,6 @@ void	ft_init_bench(t_bench *bench);
 int		ft_bench_add_back(t_bench *bench, t_ope ope);
 int		parse_int(const char *s, int *out);
 t_bool	is_stack_sorted(t_stack *a);
+double	get_disorder(t_stack *s);
 
 #endif

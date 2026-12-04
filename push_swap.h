@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 14:35:47 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:04:28 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,5 +100,6 @@ void	ft_stack_clear(t_stack *stack);
 void	ft_init_bench(t_bench *bench);
 int		ft_bench_add_back(t_bench *bench, t_ope ope);
 int		parse_int(const char *s, int *out);
+t_bool	is_stack_sorted(t_stack *a);
 
 #endif

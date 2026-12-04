@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:36:35 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/02 20:11:50 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:06:01 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,4 +47,18 @@ int	has_duplicate(t_stack *stack)
 		current = current->next;
 	}
 	return (0);
+}
+
+t_bool	is_stack_sorted(t_stack *a)
+{
+	t_node	*current;
+
+	current = a->top;
+	while (current->index != a->bottom->index)
+	{
+		if (current->value > current->next->value)
+			return (FALSE);
+		current = current->next;
+	}
+	return (TRUE);
 }

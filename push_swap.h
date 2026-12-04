@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/02 20:11:56 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:19:39 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,13 @@ typedef struct s_stack
 	t_node		*bottom;
 }				t_stack;
 
+typedef struct s_bench
+{
+	int		count[11];
+	t_stack	order;
+}				t_bench;
+
+
 typedef enum e_ope
 {
 	SA,
@@ -46,6 +53,15 @@ typedef enum e_ope
 	RRR
 }			t_ope;
 
+// options
+typedef struct s_opts {
+	int	simple,
+	int	medium,
+	int	complex,
+	int	adaptative,
+	int	bench,
+}				t_opts;
+
 // instructions
 void	push(t_stack *src, t_stack *dst);
 void	swap(t_stack *x);
@@ -53,19 +69,24 @@ void	rotate(t_stack *x);
 void	reverse_rotate(t_stack *x);
 
 // instructions wrapper
-void	pa(t_stack *a, t_stack *b);
-void	pb(t_stack *a, t_stack *b);
-void	sa(t_stack *a);
-void	sb(t_stack *b);
-void	ss(t_stack *a, t_stack *b);
-void	ra(t_stack *a);
-void	rb(t_stack *b);
-void	rr(t_stack *a, t_stack *b);
-void	rra(t_stack *a);
-void	rrb(t_stack *b);
-void	rrr(t_stack *a, t_stack *b);
+void	pa(t_stack *a, t_stack *b, t_bench *bench);
+void	pb(t_stack *a, t_stack *b, t_bench *bench);
+void	sa(t_stack *a, t_bench *bench);
+void	sb(t_stack *b, t_bench *bench);
+void	ss(t_stack *a, t_stack *b, t_bench *bench);
+void	ra(t_stack *a, t_bench *bench);
+void	rb(t_stack *b, t_bench *bench);
+void	rr(t_stack *a, t_stack *b, t_bench *bench);
+void	rra(t_stack *a, t_bench *bench);
+void	rrb(t_stack *b, t_bench *bench);
+void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
-int	is_input_valid(int argc, char *argv[]);
+int		is_input_valid(int argc, char *argv[]);
 t_stack *create_stack(int argc, char *argv[]);
+t_node	*ft_new_node(int index, int value);
+void	ft_stack_addback(t_stack *stack, t_node *node);
+void	ft_stack_clear(t_stack *stack);
+void	ft_init_bench(t_bench *bench);
+int		ft_bench_add_back(t_bench *bench, t_ope ope);
 
 #endif

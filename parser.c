@@ -6,9 +6,55 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:06:15 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/02 18:06:30 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:19:54 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+int	parse_int(const char *s, int *out)
+{
+	long	n;
+	int		sign;
+	int		i;
+
+	i = 0;
+	sign = 1;
+	if (s[i] == '+' || s[i] == '-')
+	{
+		if (s[i] == '-')
+			sign = -1;
+		i++;
+	}
+	if (!s[i])
+		return (0);
+	n = 0;
+	while (s[i])
+	{
+		if (!ft_isdigit(s[i]))
+			return (0);
+		n = n * 10 + (s[i++] - '0');
+		if (n * sign > INT_MAX || n * sign < INT_MIN)
+			return (0);
+	}
+	*out = (int)(n * sign);
+	return (1);
+}
+
+// options
+static int parse_flag(char *arg, t_opts *o)
+{
+	if (!ft_strcmp(arg, "--simple"))
+		o->simple = 1;
+	else if (!ft_strcmp(arg, "--medium"))
+		o->medium = 1;
+	else if (!ft_strcmp(arg, "--complex"))
+		o->complex = 1;
+	else if (!ft_strcmp(arg, "--adaptive"))
+		o->adaptive = 1;
+	else if (!ft_strcmp(arg, "--bench"))
+		o->bench = 1;
+	else
+		return (0);
+	return (1);
+}

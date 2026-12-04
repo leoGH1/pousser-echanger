@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   create_stack.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:09 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/02 19:28:20 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 13:17:52 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,25 +32,28 @@ int	is_input_valid(int argc, char *argv[])
 	return (1);
 }
 
-int	append_new(t_stack *stack, char **split)
+int	append_new(t_stack *stack, char *arg)
 {
+	char	**split;
 	int		i;
 	int		val;
 	t_node	*new;
 
+	split = ft_split(arg, ' ');
 	if (!split || !split[0])
-		return (0);
+		return (free_split(split), 0);
 	i = 0;
 	while (split[i])
 	{
-		if (!parse_int(split[i]))
-			return (0);
+		if (!parse_int(split[i], &val))
+			return (free_split(split), 0);
 		new = ft_new_node(0, val);
 		if (!new)
-			return (0);
+			return (free_split(split), 0);
 		ft_stack_addback(stack, new);
 		i++;
 	}
+	free_split(split);
 	return (1);
 }
 

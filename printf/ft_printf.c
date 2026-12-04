@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 14:49:40 by lediogo           #+#    #+#             */
-/*   Updated: 2026/11/27 14:36:37 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 15:51:41 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,15 +22,15 @@ int	ft_strlen(const char *str)
 	return (i);
 }
 
-int	ft_putptr_len(void *ptr)
+int	ft_putptr_len(void *ptr, int fd)
 {
 	int	i;
 
 	if (!ptr)
-		return (ft_putstr_len("(nil)"));
+		return (ft_putstr_len("(nil)", fd));
 	i = 0;
-	i += ft_putstr_len("0x");
-	i += ft_putnbr_bll((long int)ptr, "0123456789abcdef");
+	i += ft_putstr_len("0x", fd);
+	i += ft_putnbr_bll((long int)ptr, "0123456789abcdef", fd);
 	return (i);
 }
 
@@ -52,36 +52,36 @@ int	is_valid(const char *str)
 	return (1);
 }
 
-int	find_specifier(char c, va_list *arg)
+int	find_specifier(char c, va_list *arg, int fd)
 {
 	int (i) = 0;
 	if (c == 'c')
-		i = ft_putchar_len(va_arg(*arg, int));
+		i = ft_putchar_len(va_arg(*arg, int), fd);
 	else if (c == 's')
-		i = ft_putstr_len(va_arg(*arg, char *));
+		i = ft_putstr_len(va_arg(*arg, char *), fd);
 	else if (c == 'd' || c == 'i')
-		i = ft_putnbr_bl(va_arg(*arg, int), "0123456789");
+		i = ft_putnbr_bl(va_arg(*arg, int), "0123456789", fd);
 	else if (c == 'x')
-		i = ft_putnbr_bl(va_arg(*arg, unsigned int), "0123456789abcdef");
+		i = ft_putnbr_bl(va_arg(*arg, unsigned int), "0123456789abcdef", fd);
 	else if (c == 'X')
-		i = ft_putnbr_bl(va_arg(*arg, unsigned int), "0123456789ABCDEF");
+		i = ft_putnbr_bl(va_arg(*arg, unsigned int), "0123456789ABCDEF", fd);
 	else if (c == 'u')
-		i = ft_putnbr_ul(va_arg(*arg, unsigned int));
+		i = ft_putnbr_ul(va_arg(*arg, unsigned int), fd);
 	else if (c == 'p')
-		i = ft_putptr_len(va_arg(*arg, void *));
+		i = ft_putptr_len(va_arg(*arg, void *), fd);
 	else if (c == '%')
-		i = ft_putchar_len('%');
+		i = ft_putchar_len('%', fd);
 	else
 	{
-		i += ft_putchar_len('%');
-		i += ft_putchar_len(c);
+		i += ft_putchar_len('%', fd);
+		i += ft_putchar_len(c, fd);
 		if (i < 2)
 			return (-1);
 	}
 	return (i);
 }
 
-int	ft_printf(const char *str, ...)
+int	ft_printf_fd(const char *str, int fd, ...)
 {
 	va_list	args;
 	size_t	i;
@@ -96,9 +96,9 @@ int	ft_printf(const char *str, ...)
 	while (str[i])
 	{
 		if (str[i] == '%' && str[i + 1])
-			valid = find_specifier(str[++i], &args);
+			valid = find_specifier(str[++i], &args, fd);
 		else
-			valid = ft_putchar_len(str[i]);
+			valid = ft_putchar_len(str[i], fd);
 		if (valid == -1)
 			break ;
 		len += valid;

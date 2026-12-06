@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 15:18:53 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/04 17:42:48 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,9 @@ typedef struct s_stack
 typedef struct s_bench
 {
 	int		count[11];
+	int		total_ops;
+	double	disorder;
+	t_opts2	strategy;
 	t_stack	order;
 }				t_bench;
 
@@ -66,6 +69,14 @@ typedef struct s_opts
 	int	bench;
 }				t_opts;
 
+typedef enum e_opts2
+{
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE
+}				t_opts2;
+
 // bool
 typedef enum	e_bool
 {
@@ -92,6 +103,10 @@ void	rra(t_stack *a, t_bench *bench);
 void	rrb(t_stack *b, t_bench *bench);
 void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
+// sorting algorithms
+void	insertion_sort(t_stack *a, t_stack *b);
+void	adaptive(t_stack *a, t_stack *b);
+
 int		is_input_valid(int argc, char *argv[]);
 t_stack *create_stack(int argc, char *argv[]);
 t_node	*ft_new_node(int index, int value);
@@ -101,5 +116,8 @@ void	ft_init_bench(t_bench *bench);
 int		ft_bench_add_back(t_bench *bench, t_ope ope);
 int		parse_int(const char *s, int *out);
 t_bool	is_stack_sorted(t_stack *a);
+double	get_disorder(t_stack *s);
+void	ft_print_bench(t_bench *bench);
+void	ft_print_strat(t_bench *bench);
 
 #endif

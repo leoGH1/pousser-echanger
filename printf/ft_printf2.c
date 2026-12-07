@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:09:22 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 15:51:41 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 19:26:38 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,34 +49,22 @@ int	ft_putnbr_bl(long int nb, char *base, int fd)
 	return (len);
 }
 
-int	ft_putnbr_ul(unsigned int nb, int fd)
+int	ft_putfloat_fd(double n, int fd)
 {
-	int	len;
-
+	long	nb;
+	int		len;
+	
 	len = 0;
-	if (nb >= 10)
+	if (n < 0)
 	{
-		len += ft_putnbr_ul(nb / 10, fd);
-		len += ft_putchar_len(nb % 10 + '0', fd);
+		len += ft_putchar_len('-', fd);
+		n = -n;
 	}
-	else
-		len += ft_putchar_len(nb + '0', fd);
-	return (len);
-}
-
-int	ft_putnbr_bll(unsigned long long nb, char *base, int fd)
-{
-	unsigned long long	base_len;
-	int					len;
-
-	base_len = ft_strlen(base);
-	len = 0;
-	if (nb >= base_len)
-	{
-		len += ft_putnbr_bll(nb / base_len, base, fd);
-		len += ft_putchar_len(base[nb % base_len], fd);
-	}
-	else
-		len += ft_putchar_len(base[nb % base_len], fd);
+	nb = (long)(n * 100 + 0.5);
+	len += ft_putnbr_bl(nb / 100, "0123456789", fd);
+	len += ft_putchar_len('.', fd);
+	if (nb % 100 < 10)
+		len += ft_putchar_len('0', fd);
+	len += ft_putnbr_bl(nb % 100, "0123456789", fd);
 	return (len);
 }

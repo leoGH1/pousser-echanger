@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 14:49:40 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/04 15:51:41 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 19:27:01 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,18 +19,6 @@ int	ft_strlen(const char *str)
 	i = 0;
 	while (str[i])
 		i++;
-	return (i);
-}
-
-int	ft_putptr_len(void *ptr, int fd)
-{
-	int	i;
-
-	if (!ptr)
-		return (ft_putstr_len("(nil)", fd));
-	i = 0;
-	i += ft_putstr_len("0x", fd);
-	i += ft_putnbr_bll((long int)ptr, "0123456789abcdef", fd);
 	return (i);
 }
 
@@ -61,14 +49,8 @@ int	find_specifier(char c, va_list *arg, int fd)
 		i = ft_putstr_len(va_arg(*arg, char *), fd);
 	else if (c == 'd' || c == 'i')
 		i = ft_putnbr_bl(va_arg(*arg, int), "0123456789", fd);
-	else if (c == 'x')
-		i = ft_putnbr_bl(va_arg(*arg, unsigned int), "0123456789abcdef", fd);
-	else if (c == 'X')
-		i = ft_putnbr_bl(va_arg(*arg, unsigned int), "0123456789ABCDEF", fd);
-	else if (c == 'u')
-		i = ft_putnbr_ul(va_arg(*arg, unsigned int), fd);
-	else if (c == 'p')
-		i = ft_putptr_len(va_arg(*arg, void *), fd);
+	else if (c == 'f')
+		i = ft_putfloat_fd(va_arg(*arg, double), fd);
 	else if (c == '%')
 		i = ft_putchar_len('%', fd);
 	else
@@ -81,7 +63,7 @@ int	find_specifier(char c, va_list *arg, int fd)
 	return (i);
 }
 
-int	ft_printf_fd(const char *str, int fd, ...)
+int	ft_printf_fd(int fd, const char *str, ...)
 {
 	va_list	args;
 	size_t	i;

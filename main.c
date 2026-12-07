@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:04:27 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 10:14:59 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:06:17 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,15 @@ double	get_disorder(t_stack *s)
 	double	not_sorted;
 	double	possibilities;
 	
+	not_sorted = 0;
+	possibilities = 0;
 	i = s->top;
 	while (i)
 	{
 		j = i->next;
 		while (j)
 		{
-			if (j->value > i->value)
+			if (i->value > j->value)
 				not_sorted++;
 			possibilities++;
 			j = j->next;

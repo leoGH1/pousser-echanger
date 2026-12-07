@@ -12,16 +12,6 @@
 
 #include "ft_printf.h"
 
-int	ft_strlen(const char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
-
 int	is_valid(const char *str)
 {
 	int	i;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 19:06:09 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 20:37:04 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h>
+# include "libft.h"
+# include "ft_printf.h"
 
 typedef struct s_node
 {
@@ -76,7 +78,7 @@ typedef struct s_opts
 }				t_opts;
 
 // bool
-typedef enum	e_bool
+typedef enum e_bool
 {
 	FALSE,
 	TRUE
@@ -108,13 +110,18 @@ void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
 
 int		is_input_valid(int argc, char *argv[]);
-t_stack *create_stack(int argc, char *argv[]);
+t_stack	*create_stack(int argc, char *argv[]);
 t_node	*ft_new_node(int index, int value);
 void	ft_stack_addback(t_stack *stack, t_node *node);
 void	ft_stack_clear(t_stack *stack);
 void	ft_init_bench(t_bench *bench);
 // int		ft_bench_add_back(t_bench *bench, t_ope ope);
 int		parse_int(const char *s, int *out);
+int		parse_flag(char *arg, t_opts *o);
+int		parse_args(int argc, char **argv, t_stack *a, t_opts *o);
+int		append_new(t_stack *stack, char *arg);
+void	free_split(char **split);
+int		has_duplicate(t_stack *stack);
 t_bool	is_stack_sorted(t_stack *a);
 double	get_disorder(t_stack *s);
 void	ft_print_bench(t_bench *bench);

@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:04:27 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 16:31:29 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 20:08:58 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ double	get_disorder(t_stack *s)
 		}
 		i = i->next;
 	}
+	if (possibilities == 0)
+		return ((double)0);
 	return (not_sorted / possibilities);
 }
 

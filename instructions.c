@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:40:59 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 15:26:37 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:58:37 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,5 +90,5 @@ void	pa(t_stack *a, t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[PA]++;
 	}
-	ft_printf("pa\n");
+	ft_printf_fd(1, "pa\n");
 }

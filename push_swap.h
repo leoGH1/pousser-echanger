@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 15:43:35 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 19:06:09 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,21 @@ typedef struct s_stack
 	t_node		*bottom;
 }				t_stack;
 
+typedef enum e_opts2
+{
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE
+}				t_opts2;
+
 typedef struct s_bench
 {
 	int		count[11];
 	int		total_ops;
 	double	disorder;
 	t_opts2	strategy;
+	t_opts2	used_strategy;
 	t_stack	order;
 }				t_bench;
 
@@ -65,14 +74,6 @@ typedef struct s_opts
 	int	adaptive;
 	int	bench;
 }				t_opts;
-
-typedef enum e_opts2
-{
-	SIMPLE,
-	MEDIUM,
-	COMPLEX,
-	ADAPTIVE
-}				t_opts2;
 
 // bool
 typedef enum	e_bool

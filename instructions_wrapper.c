@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:49:36 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 15:29:20 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:59:07 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	pb(t_stack *a, t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[PB]++;
 	}
-	ft_printf("pb\n");
+	ft_printf_fd(1, "pb\n");
 }
 
 void	sa(t_stack *a, t_bench *bench)
@@ -37,7 +37,7 @@ void	sa(t_stack *a, t_bench *bench)
 			bench->total_ops++;
 		bench->count[SA]++;
 	}
-	ft_printf("sa\n");
+	ft_printf_fd(1, "sa\n");
 }
 
 void	sb(t_stack *b, t_bench *bench)
@@ -51,7 +51,7 @@ void	sb(t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[SB]++;
 	}
-	ft_printf("sb\n");
+	ft_printf_fd(1, "sb\n");
 }
 
 void	ss(t_stack *a, t_stack *b, t_bench *bench)
@@ -66,7 +66,7 @@ void	ss(t_stack *a, t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[SS]++;
 	}
-	ft_printf("ss\n");
+	ft_printf_fd(1, "ss\n");
 }
 
 void	ra(t_stack *a, t_bench *bench)
@@ -80,5 +80,5 @@ void	ra(t_stack *a, t_bench *bench)
 			bench->total_ops++;
 		bench->count[RA]++;
 	}
-	ft_printf("ra\n");
+	ft_printf_fd(1, "ra\n");
 }

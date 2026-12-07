@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 14:59:57 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:43:35 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,7 @@ void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
 // sorting algorithms
 void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench);
+void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
 

@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:09:22 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 19:26:38 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 20:13:42 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	ft_putfloat_fd(double n, int fd)
 {
 	long	nb;
 	int		len;
-	
+
 	len = 0;
 	if (n < 0)
 	{

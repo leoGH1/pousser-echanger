@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 10:19:58 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:43:35 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 
 # include <stdlib.h>
 # include <unistd.h>
-# include <limits.h>
 # include <limits.h>
 
 typedef struct s_node
@@ -102,8 +101,9 @@ void	rrb(t_stack *b, t_bench *bench);
 void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
 // sorting algorithms
-void	insertion_sort(t_stack *a, t_stack *b);
-void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
+void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench);
+void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench);
+void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
 
 int		is_input_valid(int argc, char *argv[]);
@@ -112,7 +112,7 @@ t_node	*ft_new_node(int index, int value);
 void	ft_stack_addback(t_stack *stack, t_node *node);
 void	ft_stack_clear(t_stack *stack);
 void	ft_init_bench(t_bench *bench);
-int		ft_bench_add_back(t_bench *bench, t_ope ope);
+// int		ft_bench_add_back(t_bench *bench, t_ope ope);
 int		parse_int(const char *s, int *out);
 t_bool	is_stack_sorted(t_stack *a);
 double	get_disorder(t_stack *s);

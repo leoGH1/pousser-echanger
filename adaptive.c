@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:46:20 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 10:12:52 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:42:50 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,9 @@ void	adaptive(t_stack *a, t_stack *b, t_bench *bench)
 		bench->strategy = ADAPTIVE;
 	}
 	if (disorder < 0.2)
-		insertion_sort(a, b);
+		insertion_sort(a, b, bench);
 	else if (disorder >= 0.2 && disorder < 0.5)
-		#<chunk_based_sort>;
+		chunk_based_sort(a, b, bench);
 	else if (disorder >= 0.5)
-		#<radix_sort>;
+		radix_sort(a, b, bench);
 }

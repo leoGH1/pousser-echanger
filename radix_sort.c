@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:23:30 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 09:39:20 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:25:07 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,36 @@ void	assign_index(t_stack *s)
 	}
 }
 
-void radix_sort(t_stack *a, t_stack *b)
+static void radix_sort_loop(t_stack *a, t_stack *b, t_bench *bench, int bit)
 {
+	int	j;
+	int	size;
 
+	size = a->size;
+	j = 0;
+	while (j < size)
+	{
+		if (((a->top->index >> bit) & 1) == 0)
+			pb(a, b, bench);
+		else
+			ra(a, bench);
+		j++;
+	}
+	while (b->size > 0)
+		pa(a, b, bench);
+}
+void radix_sort(t_stack *a, t_stack *b, t_bench *bench)
+{
+	int	max_bits;
+	int	i;
+
+	max_bits = 0;
+	while (((a->size - 1) >> max_bits) != 0)
+		max_bits++;
+	i = 0;
+	while (i < max_bits)
+	{
+		radix_sort_loop(a, b, bench, i);
+		i++;
+	}
 }

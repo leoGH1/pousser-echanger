@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 10:13:51 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 10:19:58 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <limits.h>
 # include <limits.h>
 
 typedef struct s_node
@@ -102,6 +103,7 @@ void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
 // sorting algorithms
 void	insertion_sort(t_stack *a, t_stack *b);
+void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
 
 int		is_input_valid(int argc, char *argv[]);

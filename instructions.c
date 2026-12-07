@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:40:59 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 15:13:17 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:26:37 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,10 +84,10 @@ void	pa(t_stack *a, t_stack *b, t_bench *bench)
 	push(b, a);
 	if (bench)
 	{
-		if (bench->total_ops > 0)
-			bench->total_ops++;
-		else
+		if (!bench->total_ops)
 			bench->total_ops = 1;
+		else
+			bench->total_ops++;
 		bench->count[PA]++;
 	}
 	ft_printf("pa\n");

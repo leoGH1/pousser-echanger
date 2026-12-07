@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:56:36 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 15:15:45 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 15:25:34 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,10 @@ void	rb(t_stack *b, t_bench *bench)
 	rotate(b);
 	if (bench)
 	{
-		if (bench->total_ops > 0)
-			bench->total_ops++;
-		else
+		if (!bench->total_ops)
 			bench->total_ops = 1;
+		else
+			bench->total_ops++;
 		bench->count[RB]++;
 	}
 	ft_printf("rb\n");
@@ -32,10 +32,10 @@ void	rr(t_stack *a, t_stack *b, t_bench *bench)
 	rotate(b);
 	if (bench)
 	{
-		if (bench->total_ops > 0)
-			bench->total_ops++;
-		else
+		if (!bench->total_ops)
 			bench->total_ops = 1;
+		else
+			bench->total_ops++;
 		bench->count[RR]++;
 	}
 	ft_printf("rr\n");
@@ -46,10 +46,10 @@ void	rra(t_stack *a, t_bench *bench)
 	reverse_rotate(a);
 	if (bench)
 	{
-		if (bench->total_ops > 0)
-			bench->total_ops++;
-		else
+		if (!bench->total_ops)
 			bench->total_ops = 1;
+		else
+			bench->total_ops++;
 		bench->count[RRA]++;
 	}
 	ft_printf("rra");
@@ -60,10 +60,10 @@ void	rrb(t_stack *b, t_bench *bench)
 	reverse_rotate(b);
 	if (bench)
 	{
-		if (bench->total_ops > 0)
-			bench->total_ops++;
-		else
+		if (!bench->total_ops)
 			bench->total_ops = 1;
+		else
+			bench->total_ops++;
 		bench->count[RRB]++;
 	}
 	ft_printf("rrb");
@@ -75,10 +75,10 @@ void	rrr(t_stack *a, t_stack *b, t_bench *bench)
 	reverse_rotate(b);
 	if (bench)
 	{
-		if (bench->total_ops > 0)
-			bench->total_ops++;
-		else
+		if (!bench->total_ops)
 			bench->total_ops = 1;
+		else
+			bench->total_ops++;
 		bench->count[RRB]++;
 	}
 	ft_printf("rrr\n");

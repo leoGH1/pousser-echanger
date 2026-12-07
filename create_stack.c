@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:51:09 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/04 13:17:52 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:08:07 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ t_stack *create_stack(int argc, char *argv[])
 		return (NULL);
 	n = malloc(sizeof(t_stack));
 	if (!n)
+		return (NULL)
 	while (i < argc)
 	{
 		new = ft_new_node(i, ft_atoi(argv[i]));

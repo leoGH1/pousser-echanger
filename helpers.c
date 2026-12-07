@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helpers.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:36:35 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/04 15:28:42 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 10:14:35 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ t_bool	is_stack_sorted(t_stack *a)
 {
 	t_node	*current;
 
+	if (!a)
+		return ;
 	current = a->top;
 	while (current->index != a->bottom->index)
 	{

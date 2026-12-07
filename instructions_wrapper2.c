@@ -6,7 +6,7 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:56:36 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 18:58:53 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 20:01:27 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	rra(t_stack *a, t_bench *bench)
 			bench->total_ops++;
 		bench->count[RRA]++;
 	}
-	ft_printf_fd(1, "rra");
+	ft_printf_fd(1, "rra\n");
 }
 
 void	rrb(t_stack *b, t_bench *bench)
@@ -66,7 +66,7 @@ void	rrb(t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[RRB]++;
 	}
-	ft_printf_fd(1, "rrb");
+	ft_printf_fd(1, "rrb\n");
 }
 
 void	rrr(t_stack *a, t_stack *b, t_bench *bench)
@@ -79,7 +79,7 @@ void	rrr(t_stack *a, t_stack *b, t_bench *bench)
 			bench->total_ops = 1;
 		else
 			bench->total_ops++;
-		bench->count[RRB]++;
+		bench->count[RRR]++;
 	}
 	ft_printf_fd(1, "rrr\n");
 }

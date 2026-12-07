@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   radix_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:23:30 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 14:25:07 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:29:22 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	assign_index(t_stack *s)
 	{
 		index = 0;
 		b = s->top;
-		while (j)
+		while (b)
 		{
 			if (b->value < a->value)
 				index++;

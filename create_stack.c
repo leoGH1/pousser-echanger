@@ -18,12 +18,15 @@ int	is_input_valid(int argc, char *argv[])
 	int	j;
 
 	i = 1;
-	j = 0;
 	while (i < argc)
 	{
-		while(argv[i][j])
+		j = 0;
+		if (!argv[i][j])
+			return (-1);
+		while (argv[i][j])
 		{
-			if (!ft_isdigit(argv[i][j]))
+			if (!ft_isdigit(argv[i][j]) && argv[i][j] != ' '
+				&& argv[i][j] != '+' && argv[i][j] != '-')
 				return (-1);
 			j++;
 		}
@@ -57,11 +60,10 @@ int	append_new(t_stack *stack, char *arg)
 	return (1);
 }
 
-t_stack *create_stack(int argc, char *argv[])
+t_stack	*create_stack(int argc, char *argv[])
 {
 	int		i;
 	t_stack	*n;
-	t_node	*new;
 
 	i = 1;
 	if (!is_input_valid(argc, argv))
@@ -69,15 +71,17 @@ t_stack *create_stack(int argc, char *argv[])
 	n = malloc(sizeof(t_stack));
 	if (!n)
 		return (NULL);
+	n->size = 0;
+	n->top = NULL;
+	n->bottom = NULL;
 	while (i < argc)
 	{
-		new = ft_new_node(i, ft_atoi(argv[i]));
-		if (!new)
+		if (!append_new(n, argv[i]))
 		{
 			ft_stack_clear(n);
+			free(n);
 			return (NULL);
 		}
-		ft_lstadd_back(n, new);
 		i++;
 	}
 	return (n);

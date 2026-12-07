@@ -14,16 +14,7 @@
 
 void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench)
 {
-	
-}
-
-void	find_target(t_stack *b, int value)
-{
-	t_node	*current;
-
-	current = b->top;
-	while(current)
-	{
-		
-	}
+	(void)a;
+	(void)b;
+	(void)bench;
 }

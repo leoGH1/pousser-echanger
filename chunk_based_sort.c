@@ -14,5 +14,7 @@
 
 void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench)
 {
-	
+	(void)a;
+	(void)b;
+	(void)bench;
 }

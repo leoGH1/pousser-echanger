@@ -18,9 +18,11 @@ double	get_disorder(t_stack *s)
 	t_node	*j;
 	double	not_sorted;
 	double	possibilities;
-	
+
 	not_sorted = 0;
 	possibilities = 0;
+	if (!s || s->size < 2)
+		return (0.0);
 	i = s->top;
 	while (i)
 	{
@@ -34,11 +36,14 @@ double	get_disorder(t_stack *s)
 		}
 		i = i->next;
 	}
+	if (possibilities == 0)
+		return (0.0);
 	return (not_sorted / possibilities);
 }
 
-int main(int argc, char *argv[])
+int	main(int argc, char *argv[])
 {
-
-
+	(void)argc;
+	(void)argv;
+	return (0);
 }

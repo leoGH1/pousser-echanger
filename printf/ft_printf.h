@@ -17,6 +17,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <stdarg.h>
+# include "libft.h"
 
 int	ft_printf_fd(int fd, const char *str, ...);
 int	is_valid(const char *str);
@@ -25,6 +26,5 @@ int	ft_putchar_len(int c, int fd);
 int	ft_putstr_len(const char *str, int fd);
 int	ft_putnbr_bl(long int nb, char *base, int fd);
 int	ft_putfloat_fd(double n, int fd);
-int	ft_strlen(const char *str);
 
 #endif

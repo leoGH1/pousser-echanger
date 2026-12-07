@@ -42,17 +42,17 @@ int	parse_int(const char *s, int *out)
 }
 
 // options
-int parse_flag(char *arg, t_opts *o)
+int	parse_flag(char *arg, t_opts *o)
 {
-	if (!ft_strcmp(arg, "--simple"))
+	if (!ft_strncmp(arg, "--simple", 9))
 		o->simple = 1;
-	else if (!ft_strcmp(arg, "--medium"))
+	else if (!ft_strncmp(arg, "--medium", 9))
 		o->medium = 1;
-	else if (!ft_strcmp(arg, "--complex"))
+	else if (!ft_strncmp(arg, "--complex", 10))
 		o->complex = 1;
-	else if (!ft_strcmp(arg, "--adaptive"))
+	else if (!ft_strncmp(arg, "--adaptive", 11))
 		o->adaptive = 1;
-	else if (!ft_strcmp(arg, "--bench"))
+	else if (!ft_strncmp(arg, "--bench", 8))
 		o->bench = 1;
 	else
 		return (0);

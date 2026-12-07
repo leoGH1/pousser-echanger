@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   radix_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:23:30 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 15:10:45 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/07 20:35:17 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 void	assign_index(t_stack *s)
 {
-	t_node *a;
-	t_node *b;
-	int	index;
+	t_node	*a;
+	t_node	*b;
+	int		index;
 
 	a = s->top;
 	while (a)
@@ -34,7 +34,7 @@ void	assign_index(t_stack *s)
 	}
 }
 
-static void radix_sort_loop(t_stack *a, t_stack *b, t_bench *bench, int bit)
+static void	radix_sort_loop(t_stack *a, t_stack *b, t_bench *bench, int bit)
 {
 	int	j;
 	int	size;
@@ -52,7 +52,8 @@ static void radix_sort_loop(t_stack *a, t_stack *b, t_bench *bench, int bit)
 	while (b->size > 0)
 		pa(a, b, bench);
 }
-void radix_sort(t_stack *a, t_stack *b, t_bench *bench)
+
+void	radix_sort(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	max_bits;
 	int	i;

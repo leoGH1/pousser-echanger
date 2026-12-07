@@ -53,10 +53,10 @@ t_bool	is_stack_sorted(t_stack *a)
 {
 	t_node	*current;
 
-	if (!a)
-		return ;
+	if (!a || !a->top)
+		return (TRUE);
 	current = a->top;
-	while (current->index != a->bottom->index)
+	while (current->next)
 	{
 		if (current->value > current->next->value)
 			return (FALSE);

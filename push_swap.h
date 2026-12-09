@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 20:37:04 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:24:28 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,6 @@ typedef struct s_bench
 	double	disorder;
 	t_opts2	strategy;
 	t_opts2	used_strategy;
-	t_stack	order;
 }				t_bench;
 
 typedef enum e_ope
@@ -109,8 +108,7 @@ void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
 
-int		is_input_valid(int argc, char *argv[]);
-t_stack	*create_stack(int argc, char *argv[]);
+void	assign_index(t_stack *s);
 t_node	*ft_new_node(int index, int value);
 void	ft_stack_addback(t_stack *stack, t_node *node);
 void	ft_stack_clear(t_stack *stack);

@@ -40,21 +40,21 @@ stack a:	stack b:		ss		stack a:	stack b
 ```
 ```pa```: take the element at the top of b and put it at the top of a
 ```
-stack a:	stack b:		ss		stack a:	stack b
+stack a:	stack b:		pa		stack a:	stack b
 
-	3			7						1			5
-	1			5			->			3			7
-	4			8						4			8
-	2			6						2			8
+	3			5						5			6
+	1			6			->			3			7
+	4			7						1			
+										4			
 ```
 ```pb```: opposite of pa, take the top of a, and put it at the top of b
 ```
 stack a:	stack b:		ss		stack a:	stack b
 
-	3			7						1			5
-	1			5			->			3			7
-	4			8						4			8
-	2			6						2			8
+	3			7						1			3
+	1			5			->			4			7
+	4			8									5
+													8
 ```
 ## Instructions
 

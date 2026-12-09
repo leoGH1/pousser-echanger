@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:04:27 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/08 13:57:53 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:51:03 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,8 @@ double	get_disorder(t_stack *s)
 
 static void	init_all(t_stack *a, t_stack *b, t_opts *opts, t_bench *bench)
 {
-	a->size = 0;
-	a->top = NULL;
-	a->bottom = NULL;
-	b->size = 0;
-	b->top = NULL;
-	b->bottom = NULL;
+	ft_bzero(a, sizeof(*a));
+	ft_bzero(b, sizeof(*b));
 	ft_bzero(opts, sizeof(*opts));
 	ft_init_bench(bench);
 }

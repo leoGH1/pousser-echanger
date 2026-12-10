@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   selection_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:14:17 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/10 13:08:25 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/10 16:49:15 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 int	get_min_position(t_stack *a)
 {
@@ -36,7 +36,7 @@ int	get_min_position(t_stack *a)
 	return (pos);
 }
 
-void	push_to_b(t_stack *a, t_bench *bench)
+void	push_to_top(t_stack *a, t_bench *bench)
 {
 	int	pos;
 
@@ -71,7 +71,7 @@ void	selection_sort(t_stack *a, t_stack *b, t_bench *bench)
 	}
 	while (!is_stack_sorted(a))
 	{
-		push_to_b(a, bench);
+		push_to_top(a, bench);
 		pb(a, b, bench);
 	}
 	while (b->size > 0)

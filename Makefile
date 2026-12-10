@@ -9,10 +9,18 @@ LIBFT = $(LIBFT_DIR)/libft.a
 PRINTF_DIR = printf
 PRINTF = $(PRINTF_DIR)/libftprintf.a
 
-SRCS = main.c selection_sort.c chunk_based_sort.c radix_sort.c \
-		adaptive.c benchmark.c helpers.c instructions.c \
-		instructions_wrapper.c instructions_wrapper2.c \
-		linked_list.c parser.c
+SRCS = main.c \
+		algorithmes/selection_sort.c \
+		algorithmes/chunk_based_sort.c \
+		algorithmes/radix_sort.c \
+		algorithmes/adaptive.c \
+		utils/benchmark.c \
+		utils/helpers.c \
+		instructions/instructions.c \
+		instructions/instructions_wrapper.c \
+		instructions/instructions_wrapper2.c \
+		utils/linked_list.c \
+		utils/parser.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -6,11 +6,11 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:36:35 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/08 14:43:20 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:47:52 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	free_split(char **split)
 {
@@ -88,4 +88,12 @@ int	append_new(t_stack *stack, char *arg)
 	}
 	free_split(split);
 	return (1);
+}
+
+void	init_all(t_stack *a, t_stack *b, t_opts *opts, t_bench *bench)
+{
+	ft_bzero(a, sizeof(*a));
+	ft_bzero(b, sizeof(*b));
+	ft_bzero(opts, sizeof(*opts));
+	ft_bzero(bench, sizeof(*bench));
 }

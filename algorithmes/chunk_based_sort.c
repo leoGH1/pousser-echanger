@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_based_sort.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:25:44 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/09 16:36:48 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:39:05 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 static int	get_chunk_count(t_stack *s)
 {
@@ -36,7 +36,7 @@ static void	empty_a(t_stack *a, t_stack *b, t_bench *bench, int chunk)
 	int	threshold;
 	int	n;
 	int	i;
-	
+
 	threshold = chunk;
 	while (a->size > 0)
 	{
@@ -98,7 +98,6 @@ static void	empty_b(t_stack *a, t_stack *b, t_bench *bench)
 		pa(a, b, bench);
 	}
 }
-
 
 void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench)
 {

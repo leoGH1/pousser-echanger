@@ -6,11 +6,11 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:44:24 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/07 20:35:49 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:51:01 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 t_node	*ft_new_node(int index, int value)
 {
@@ -64,30 +64,3 @@ void	ft_stack_clear(t_stack *stack)
 	stack->bottom = NULL;
 	stack->size = 0;
 }
-
-// void	ft_stack_addback(t_stack **stack, t_node *node)
-// {
-// 	t_stack	*current;
-// 	t_stack	*previous;
-
-// 	if (!stack || !node)
-// 		return (NULL);
-// 	if (!(*stack))
-// 	{
-// 		*stack = node;
-// 		return (stack);
-// 	}
-// 	current = *stack;
-// 	while (current->next != NULL)
-// 	{
-// 		current = current->next;
-// 		previous = current->previous;
-// 	}
-// 	current->next = node;
-// 	node->previous = curent;
-// }
-
-// int	ft_stack_size(t_stack **stack)
-// {
-// 	t_node
-// }

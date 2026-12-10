@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/09 14:24:28 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/10 15:53:10 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,13 @@
 # include <limits.h>
 # include "libft.h"
 # include "ft_printf.h"
+
+// bool
+typedef enum e_bool
+{
+	FALSE,
+	TRUE
+}				t_bool;
 
 typedef struct s_node
 {
@@ -42,11 +49,22 @@ typedef enum e_opts2
 	ADAPTIVE
 }				t_opts2;
 
+// options
+typedef struct s_opts
+{
+	int	simple;
+	int	medium;
+	int	complex;
+	int	adaptive;
+	int	bench;
+}				t_opts;
+
 typedef struct s_bench
 {
 	int		count[11];
 	int		total_ops;
 	double	disorder;
+	t_bool	is_used;
 	t_opts2	strategy;
 	t_opts2	used_strategy;
 }				t_bench;
@@ -66,22 +84,6 @@ typedef enum e_ope
 	RRR
 }			t_ope;
 
-// options
-typedef struct s_opts
-{
-	int	simple;
-	int	medium;
-	int	complex;
-	int	adaptive;
-	int	bench;
-}				t_opts;
-
-// bool
-typedef enum e_bool
-{
-	FALSE,
-	TRUE
-}				t_bool;
 
 // instructions
 void	push(t_stack *src, t_stack *dst);
@@ -103,26 +105,34 @@ void	rrb(t_stack *b, t_bench *bench);
 void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
 // sorting algorithms
-void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench);
+void	selection_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
+double	get_disorder(t_stack *s);
 
-void	assign_index(t_stack *s);
-t_node	*ft_new_node(int index, int value);
-void	ft_stack_addback(t_stack *stack, t_node *node);
-void	ft_stack_clear(t_stack *stack);
-void	ft_init_bench(t_bench *bench);
-// int		ft_bench_add_back(t_bench *bench, t_ope ope);
-int		parse_int(const char *s, int *out);
-int		parse_flag(char *arg, t_opts *o);
-int		parse_args(int argc, char **argv, t_stack *a, t_opts *o);
-int		append_new(t_stack *stack, char *arg);
+// benchmark
+void	ft_print_bench(t_bench *bench);
+void	ft_print_strat(t_bench *bench);
+
+// helpers
 void	free_split(char **split);
 int		has_duplicate(t_stack *stack);
 t_bool	is_stack_sorted(t_stack *a);
-double	get_disorder(t_stack *s);
-void	ft_print_bench(t_bench *bench);
-void	ft_print_strat(t_bench *bench);
+int		append_new(t_stack *stack, char *arg);
+void	init_all(t_stack *a, t_stack *b, t_opts *opts, t_bench *bench);
+void	assign_index(t_stack *s);
+void	push_to_top(t_stack *a, t_bench *bench);
+int		get_min_position(t_stack *a);
+
+// linked list
+t_node	*ft_new_node(int index, int value);
+void	ft_stack_addback(t_stack *stack, t_node *node);
+void	ft_stack_clear(t_stack *stack);
+
+// parsing
+int		parse_int(const char *s, int *out);
+int		parse_flag(char *arg, t_opts *o);
+int		parse_args(int argc, char **argv, t_stack *a, t_opts *o);
 
 #endif

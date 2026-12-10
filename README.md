@@ -189,7 +189,56 @@ Perform `rra` and `rrb` simultaneously.
 
 ## Instructions
 
+To use the project simply use make, it will compile everything that is needed.
+```
+$> make
+```
+Then you can use the program by calling it and giving it numbers to sort and it will sort it, and output the instructions that were needed to achieve the sorting.
+```
+$> ./push_swap 4 3 2 1 49 931
+ra
+ra
+pb...
+```
+You can also optionnally use one of the flag. One of them being ```--bench```, instead of printing the instructions, it will redirect to stderr this output, if you dont redirect it anywhere it will simply print everything.
+```
+$> ./push_swap --bench 4 3 2 1 49 931 
+[bench] disorder:       40.00%
+[bench] strategy:       Adaptive / O(n√n)
+[bench] total_ops:      21
+[bench] sa: 0 sb: 0 ss: 0 pa: 6 pb: 6
+[bench] ra: 6 rb: 2 rr: 0 rra: 0 rrb: 1 rrr: 0
+```
+If you don't chose an algorithm yourself, the program will chose the one that fits best depending of the disorder of the numbers that have been input. If you want to force an algorithm, you can use one of thoses three flags ```--simple```, ```--medium``` and ```--complex``` like this.
+```
+$> ./push_swap --complex --bench 4 3 2 1 49 931 
+[bench] disorder:       40.00%
+[bench] strategy:       Complex / O(n log n)
+[bench] total_ops:      29
+[bench] sa: 0 sb: 0 ss: 0 pa: 11 pb: 11
+[bench] ra: 7 rb: 0 rr: 0 rra: 0 rrb: 0 rrr: 0
+```
+Then you can finally remove everything, using ```make``` again.
+```
+$> make fclean
+```
+
 ## Resources
 
+### Resources used
+- Youtube videos explaining different algorithms \
+   [Radix sort](https://www.youtube.com/watch?v=LyRWppObda4)
+- Usage of libft
 
+### Usage of Ai
+- Asked question relative to algorithms
+- How to calculate time complexity
+
+## Additionnal
+
+You can use this project to generate random sequences of numbers to try out the different algorithms and check the robustness of the adaptative algorithm ([python number generator](https://github.com/Rixda9/push_swap__num_generator)).
+
+### Algorithms Explaination
+
+#### <u>Selection</u> 
 

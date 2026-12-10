@@ -10,24 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
-
-void	ft_init_bench(t_bench *bench)
-{
-	ft_bzero(bench, sizeof(*bench));
-}
-
-// int	ft_bench_add_back(t_bench *bench, t_ope ope)
-// {
-// 	t_node	*new;
-
-// 	new = ft_new_node(bench->order.size, ope);
-// 	if (!new)
-// 		return (0);
-// 	ft_stack_addback(&bench->order, new);
-// 	bench->count[ope]++;
-// 	return (1);
-// }
+#include "../push_swap.h"
 
 void	ft_print_strat(t_bench *bench)
 {

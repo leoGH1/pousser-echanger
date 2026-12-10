@@ -1,85 +1,84 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   instructions_wrapper2.c                            :+:      :+:    :+:   */
+/*   instructions_wrapper.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 18:56:36 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 20:01:27 by lediogo          ###   ########.fr       */
+/*   Created: 2026/12/02 18:49:36 by lediogo           #+#    #+#             */
+/*   Updated: 2026/12/10 14:41:12 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-void	rb(t_stack *b, t_bench *bench)
+void	pb(t_stack *a, t_stack *b, t_bench *bench)
 {
-	rotate(b);
+	push(a, b);
 	if (bench)
 	{
 		if (!bench->total_ops)
 			bench->total_ops = 1;
 		else
 			bench->total_ops++;
-		bench->count[RB]++;
+		bench->count[PB]++;
 	}
-	ft_printf_fd(1, "rb\n");
+	ft_printf_fd(1, "pb\n");
 }
 
-void	rr(t_stack *a, t_stack *b, t_bench *bench)
+void	sa(t_stack *a, t_bench *bench)
+{
+	swap(a);
+	if (bench)
+	{
+		if (!bench->total_ops)
+			bench->total_ops = 1;
+		else
+			bench->total_ops++;
+		bench->count[SA]++;
+	}
+	ft_printf_fd(1, "sa\n");
+}
+
+void	sb(t_stack *b, t_bench *bench)
+{
+	swap(b);
+	if (bench)
+	{
+		if (!bench->total_ops)
+			bench->total_ops = 1;
+		else
+			bench->total_ops++;
+		bench->count[SB]++;
+	}
+	ft_printf_fd(1, "sb\n");
+}
+
+void	ss(t_stack *a, t_stack *b, t_bench *bench)
+{
+	swap(a);
+	swap(b);
+	if (bench)
+	{
+		if (!bench->total_ops)
+			bench->total_ops = 1;
+		else
+			bench->total_ops++;
+		bench->count[SS]++;
+	}
+	ft_printf_fd(1, "ss\n");
+}
+
+void	ra(t_stack *a, t_bench *bench)
 {
 	rotate(a);
-	rotate(b);
 	if (bench)
 	{
 		if (!bench->total_ops)
 			bench->total_ops = 1;
 		else
 			bench->total_ops++;
-		bench->count[RR]++;
+		bench->count[RA]++;
 	}
-	ft_printf_fd(1, "rr\n");
-}
-
-void	rra(t_stack *a, t_bench *bench)
-{
-	reverse_rotate(a);
-	if (bench)
-	{
-		if (!bench->total_ops)
-			bench->total_ops = 1;
-		else
-			bench->total_ops++;
-		bench->count[RRA]++;
-	}
-	ft_printf_fd(1, "rra\n");
-}
-
-void	rrb(t_stack *b, t_bench *bench)
-{
-	reverse_rotate(b);
-	if (bench)
-	{
-		if (!bench->total_ops)
-			bench->total_ops = 1;
-		else
-			bench->total_ops++;
-		bench->count[RRB]++;
-	}
-	ft_printf_fd(1, "rrb\n");
-}
-
-void	rrr(t_stack *a, t_stack *b, t_bench *bench)
-{
-	reverse_rotate(a);
-	reverse_rotate(b);
-	if (bench)
-	{
-		if (!bench->total_ops)
-			bench->total_ops = 1;
-		else
-			bench->total_ops++;
-		bench->count[RRR]++;
-	}
-	ft_printf_fd(1, "rrr\n");
+	ft_printf_fd(1, "ra\n");
 }

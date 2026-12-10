@@ -9,7 +9,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 PRINTF_DIR = printf
 PRINTF = $(PRINTF_DIR)/libftprintf.a
 
-SRCS = main.c insertion_sort.c chunk_based_sort.c radix_sort.c \
+SRCS = main.c selection_sort.c chunk_based_sort.c radix_sort.c \
 		adaptive.c benchmark.c helpers.c instructions.c \
 		instructions_wrapper.c instructions_wrapper2.c \
 		linked_list.c parser.c

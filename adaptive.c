@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:46:20 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/08 16:22:29 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:54:41 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	adaptive(t_stack *a, t_stack *b, t_bench *bench)
 	{
 		if (bench)
 			bench->used_strategy = SIMPLE;
-		insertion_sort(a, b, bench);
+		selection_sort(a, b, bench);
 	}
 	else if (disorder >= 0.2 && disorder < 0.5)
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/09 14:24:28 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:20:26 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,20 +90,20 @@ void	rotate(t_stack *x);
 void	reverse_rotate(t_stack *x);
 
 // instructions wrapper
-void	pa(t_stack *a, t_stack *b, t_bench *bench);
-void	pb(t_stack *a, t_stack *b, t_bench *bench);
-void	sa(t_stack *a, t_bench *bench);
-void	sb(t_stack *b, t_bench *bench);
-void	ss(t_stack *a, t_stack *b, t_bench *bench);
-void	ra(t_stack *a, t_bench *bench);
-void	rb(t_stack *b, t_bench *bench);
-void	rr(t_stack *a, t_stack *b, t_bench *bench);
-void	rra(t_stack *a, t_bench *bench);
-void	rrb(t_stack *b, t_bench *bench);
-void	rrr(t_stack *a, t_stack *b, t_bench *bench);
+void	pa(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
+void	pb(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
+void	sa(t_stack *a, t_bench *bench, t_opts *o);
+void	sb(t_stack *b, t_bench *bench, t_opts *o);
+void	ss(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
+void	ra(t_stack *a, t_bench *bench, t_opts *o);
+void	rb(t_stack *b, t_bench *bench, t_opts *o);
+void	rr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
+void	rra(t_stack *a, t_bench *bench, t_opts *o);
+void	rrb(t_stack *b, t_bench *bench, t_opts *o);
+void	rrr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
 
 // sorting algorithms
-void	insertion_sort(t_stack *a, t_stack *b, t_bench *bench);
+void	selection_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
@@ -124,5 +124,7 @@ t_bool	is_stack_sorted(t_stack *a);
 double	get_disorder(t_stack *s);
 void	ft_print_bench(t_bench *bench);
 void	ft_print_strat(t_bench *bench);
+void	push_to_b(t_stack *a, t_bench *bench);
+int		get_min_position(t_stack *a);
 
 #endif

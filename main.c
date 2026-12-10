@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:04:27 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/09 16:36:03 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:54:50 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static void	run_sort(t_stack *a, t_stack *b, t_opts *opts, t_bench *bench)
 	if (opts->simple)
 	{
 		bench->strategy = SIMPLE;
-		insertion_sort(a, b, bench);
+		selection_sort(a, b, bench);
 	}
 	else if (opts->medium)
 	{

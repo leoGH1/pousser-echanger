@@ -6,13 +6,13 @@
 /*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:49:36 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/07 18:59:07 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/10 13:19:54 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pb(t_stack *a, t_stack *b, t_bench *bench)
+void	pb(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
 {
 	push(a, b);
 	if (bench)
@@ -23,10 +23,11 @@ void	pb(t_stack *a, t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[PB]++;
 	}
-	ft_printf_fd(1, "pb\n");
+	if (o->bench != 1)
+		ft_printf_fd(1, "pb\n");
 }
 
-void	sa(t_stack *a, t_bench *bench)
+void	sa(t_stack *a, t_bench *bench, t_opts *o)
 {
 	swap(a);
 	if (bench)
@@ -37,10 +38,11 @@ void	sa(t_stack *a, t_bench *bench)
 			bench->total_ops++;
 		bench->count[SA]++;
 	}
-	ft_printf_fd(1, "sa\n");
+	if (o->bench != 1)
+		ft_printf_fd(1, "sa\n");
 }
 
-void	sb(t_stack *b, t_bench *bench)
+void	sb(t_stack *b, t_bench *bench, t_opts *o)
 {
 	swap(b);
 	if (bench)
@@ -51,10 +53,11 @@ void	sb(t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[SB]++;
 	}
-	ft_printf_fd(1, "sb\n");
+	if (o->bench != 1)
+		ft_printf_fd(1, "sb\n");
 }
 
-void	ss(t_stack *a, t_stack *b, t_bench *bench)
+void	ss(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
 {
 	swap(a);
 	swap(b);
@@ -66,10 +69,11 @@ void	ss(t_stack *a, t_stack *b, t_bench *bench)
 			bench->total_ops++;
 		bench->count[SS]++;
 	}
-	ft_printf_fd(1, "ss\n");
+	if (o->bench != 1)
+		ft_printf_fd(1, "ss\n");
 }
 
-void	ra(t_stack *a, t_bench *bench)
+void	ra(t_stack *a, t_bench *bench, t_opts *o)
 {
 	rotate(a);
 	if (bench)
@@ -80,5 +84,6 @@ void	ra(t_stack *a, t_bench *bench)
 			bench->total_ops++;
 		bench->count[RA]++;
 	}
-	ft_printf_fd(1, "ra\n");
+	if (o->bench != 1)
+		ft_printf_fd(1, "ra\n");
 }

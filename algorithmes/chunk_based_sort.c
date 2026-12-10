@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   chunk_based_sort.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:25:44 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/10 11:39:05 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/10 20:21:37 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,14 @@
 
 static int	get_chunk_count(t_stack *s)
 {
+	int	count;
+
 	if (s->size <= 0)
-		return (0);
-	if (s->size <= 20)
-		return (4);
-	if (s->size <= 50)
-		return (5);
-	if (s->size <= 100)
-		return (6);
-	if (s->size <= 250)
-		return (8);
-	if (s->size <= 500)
-		return (11);
-	if (s->size <= 1000)
-		return (15);
-	return (s->size / 50);
+		return (1);
+	count = ft_sqrt(s->size) / 2;
+	if (count < 4)
+		count = 4;
+	return (count);
 }
 
 static void	empty_a(t_stack *a, t_stack *b, t_bench *bench, int chunk)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/10 13:20:26 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:28:18 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,13 @@
 # include <limits.h>
 # include "libft.h"
 # include "ft_printf.h"
+
+// bool
+typedef enum e_bool
+{
+	FALSE,
+	TRUE
+}				t_bool;
 
 typedef struct s_node
 {
@@ -42,11 +49,22 @@ typedef enum e_opts2
 	ADAPTIVE
 }				t_opts2;
 
+// options
+typedef struct s_opts
+{
+	int	simple;
+	int	medium;
+	int	complex;
+	int	adaptive;
+	int	bench;
+}				t_opts;
+
 typedef struct s_bench
 {
 	int		count[11];
 	int		total_ops;
 	double	disorder;
+	t_bool	is_used;
 	t_opts2	strategy;
 	t_opts2	used_strategy;
 }				t_bench;
@@ -66,22 +84,7 @@ typedef enum e_ope
 	RRR
 }			t_ope;
 
-// options
-typedef struct s_opts
-{
-	int	simple;
-	int	medium;
-	int	complex;
-	int	adaptive;
-	int	bench;
-}				t_opts;
 
-// bool
-typedef enum e_bool
-{
-	FALSE,
-	TRUE
-}				t_bool;
 
 // instructions
 void	push(t_stack *src, t_stack *dst);
@@ -90,17 +93,17 @@ void	rotate(t_stack *x);
 void	reverse_rotate(t_stack *x);
 
 // instructions wrapper
-void	pa(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
-void	pb(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
-void	sa(t_stack *a, t_bench *bench, t_opts *o);
-void	sb(t_stack *b, t_bench *bench, t_opts *o);
-void	ss(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
-void	ra(t_stack *a, t_bench *bench, t_opts *o);
-void	rb(t_stack *b, t_bench *bench, t_opts *o);
-void	rr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
-void	rra(t_stack *a, t_bench *bench, t_opts *o);
-void	rrb(t_stack *b, t_bench *bench, t_opts *o);
-void	rrr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o);
+void	pa(t_stack *a, t_stack *b, t_bench *bench);
+void	pb(t_stack *a, t_stack *b, t_bench *bench);
+void	sa(t_stack *a, t_bench *bench);
+void	sb(t_stack *b, t_bench *bench);
+void	ss(t_stack *a, t_stack *b, t_bench *bench);
+void	ra(t_stack *a, t_bench *bench);
+void	rb(t_stack *b, t_bench *bench);
+void	rr(t_stack *a, t_stack *b, t_bench *bench);
+void	rra(t_stack *a, t_bench *bench);
+void	rrb(t_stack *b, t_bench *bench);
+void	rrr(t_stack *a, t_stack *b, t_bench *bench);
 
 // sorting algorithms
 void	selection_sort(t_stack *a, t_stack *b, t_bench *bench);
@@ -113,7 +116,6 @@ t_node	*ft_new_node(int index, int value);
 void	ft_stack_addback(t_stack *stack, t_node *node);
 void	ft_stack_clear(t_stack *stack);
 void	ft_init_bench(t_bench *bench);
-// int		ft_bench_add_back(t_bench *bench, t_ope ope);
 int		parse_int(const char *s, int *out);
 int		parse_flag(char *arg, t_opts *o);
 int		parse_args(int argc, char **argv, t_stack *a, t_opts *o);

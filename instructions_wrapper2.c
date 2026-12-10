@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   instructions_wrapper2.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:56:36 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/10 13:19:03 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:40:51 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rb(t_stack *b, t_bench *bench, t_opts *o)
+void	rb(t_stack *b, t_bench *bench)
 {
 	rotate(b);
 	if (bench)
@@ -23,11 +23,10 @@ void	rb(t_stack *b, t_bench *bench, t_opts *o)
 			bench->total_ops++;
 		bench->count[RB]++;
 	}
-	if (o->bench != 1)
-		ft_printf_fd(1, "rb\n");
+	ft_printf_fd(1, "rb\n");
 }
 
-void	rr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
+void	rr(t_stack *a, t_stack *b, t_bench *bench)
 {
 	rotate(a);
 	rotate(b);
@@ -39,11 +38,10 @@ void	rr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
 			bench->total_ops++;
 		bench->count[RR]++;
 	}
-	if (o->bench != 1)
-		ft_printf_fd(1, "rr\n");
+	ft_printf_fd(1, "rr\n");
 }
 
-void	rra(t_stack *a, t_bench *bench, t_opts *o)
+void	rra(t_stack *a, t_bench *bench)
 {
 	reverse_rotate(a);
 	if (bench)
@@ -54,11 +52,10 @@ void	rra(t_stack *a, t_bench *bench, t_opts *o)
 			bench->total_ops++;
 		bench->count[RRA]++;
 	}
-	if (o->bench != 1)
-		ft_printf_fd(1, "rra\n");
+	ft_printf_fd(1, "rra\n");
 }
 
-void	rrb(t_stack *b, t_bench *bench, t_opts *o)
+void	rrb(t_stack *b, t_bench *bench)
 {
 	reverse_rotate(b);
 	if (bench)
@@ -69,11 +66,10 @@ void	rrb(t_stack *b, t_bench *bench, t_opts *o)
 			bench->total_ops++;
 		bench->count[RRB]++;
 	}
-	if (o->bench != 1)
-		ft_printf_fd(1, "rrb\n");
+	ft_printf_fd(1, "rrb\n");
 }
 
-void	rrr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
+void	rrr(t_stack *a, t_stack *b, t_bench *bench)
 {
 	reverse_rotate(a);
 	reverse_rotate(b);
@@ -85,6 +81,5 @@ void	rrr(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
 			bench->total_ops++;
 		bench->count[RRR]++;
 	}
-	if (o->bench != 1)
-		ft_printf_fd(1, "rrr\n");
+	ft_printf_fd(1, "rrr\n");
 }

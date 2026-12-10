@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   instructions.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 16:40:59 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/10 13:17:21 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:40:33 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	reverse_rotate(t_stack *x)
 	x->top = tmp;
 }
 
-void	pa(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
+void	pa(t_stack *a, t_stack *b, t_bench *bench)
 {
 	push(b, a);
 	if (bench)
@@ -90,6 +90,5 @@ void	pa(t_stack *a, t_stack *b, t_bench *bench, t_opts *o)
 			bench->total_ops++;
 		bench->count[PA]++;
 	}
-	if (o->bench != 1)
-		ft_printf_fd(1, "pa\n");
+	ft_printf_fd(1, "pa\n");
 }

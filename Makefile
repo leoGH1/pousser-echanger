@@ -14,6 +14,7 @@ SRCS = main.c \
 		algorithmes/chunk_based_sort.c \
 		algorithmes/radix_sort.c \
 		algorithmes/adaptive.c \
+		algorithmes/sqrt.c \
 		utils/benchmark.c \
 		utils/helpers.c \
 		instructions/instructions.c \

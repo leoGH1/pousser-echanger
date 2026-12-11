@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:06:15 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/10 13:41:55 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:45:06 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ int	parse_int(const char *s, int *out)
 	return (1);
 }
 
-// options
 int	parse_flag(char *arg, t_opts *o)
 {
 	if (!ft_strncmp(arg, "--simple", 9))
@@ -72,7 +71,10 @@ int	parse_args(int argc, char **argv, t_stack *a, t_opts *o)
 				return (0);
 		}
 		else if (!append_new(a, argv[i]))
+		{
+			ft_stack_clear(a);
 			return (0);
+		}
 		i++;
 	}
 	if (o->simple + o->medium + o->complex + o->adaptive > 1)

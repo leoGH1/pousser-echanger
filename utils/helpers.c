@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helpers.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
+/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:36:35 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/11 15:58:21 by lediogo          ###   ########.fr       */
+/*   Updated: 2026/12/11 16:27:40 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ int	append_new(t_stack *stack, char *arg)
 		new = ft_new_node(0, val);
 		if (!new)
 		{
-			free_nodes(stack);
+			ft_stack_clear(stack);
 			return (free_split(split), 0);
 		}
 		ft_stack_addback(stack, new);

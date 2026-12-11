@@ -1,8 +1,8 @@
 *This activity has been created as part of the 42 curriculum by lediogo, tpourcel.* 
 
-# pousser-echanger
+# push_swap
 
-## Description
+# Description
 
 ### Overview
 ```push_swap``` is a program we have to work on as a duo during the 42 curriculum to learn about sorting algorithms, time complexity of said sorting algorithms and how to use git properly as a team. For this exercice we had some constraints, like having only access to two stacks, and to a limited number of operations to write our own adaptations of known algorithms.
@@ -187,7 +187,7 @@ Perform `rra` and `rrb` simultaneously.
 | `rrr` | `rra` + `rrb` |
 
 
-## Instructions
+# Instructions
 
 To use the project simply use make, it will compile everything that is needed.
 ```
@@ -223,12 +223,13 @@ Then you can finally remove everything, using ```make``` again.
 $> make fclean
 ```
 
-## Resources
+# Resources
 
 ### Resources used
-- Youtube videos explaining different algorithms \
+- Youtube videos explaining different algorithms 
    [Radix sort](https://www.youtube.com/watch?v=LyRWppObda4)
 - Usage of libft
+- usage of a slightly modified ft_printf (%f format + fd)
 
 ### Usage of Ai
 - Asked question relative to algorithms
@@ -256,3 +257,9 @@ And when the current max number is at the top, we push it to A and repeat until 
 #### <u>Radix sort (LSD)</u>
 
 For the radix, we also assign an index like in the chunk-based sort. We then check how many bits we will need for the sorting by counting how many times we can bit-shift the biggest index. Then, when this is done, we loop through the list, and for each number, we first check the least significant bit (LSD), and if it's 0, we push it to B using `pb`; otherwise, we put it at the bottom using `ra`. After the first loop is done, we push everything back to A. Then, we do that all over again, but this time, bit-shifting until the 2nd bit to the right, and so on. All this will make it so that, loop after loop, the stack will get sorted.
+
+### Why a certain algorithm ?
+
+- We chose *selection* because it was a natural and simple to write algorithm.
+- *Radix* seemed interesting, we wanted to learn how the bit-shifting worked, we also saw that it was presumely a super efficient sorting algorithm.
+- *Chunk-based* was chosen because it was what seemed to be the easiest one to write given the operations constraint, and we could use the same index implementation we did in *radix*.

@@ -28,7 +28,7 @@ OBJS = $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT) $(PRINTF)
-	$(CC) $(FLAGS) $(OBJS) $(PRINTF) $(LIBFT) -o $(NAME)
+	$(CC) $(FLAGS) -g $(OBJS) $(PRINTF) $(LIBFT) -o $(NAME)
 
 $(LIBFT) $(PRINTF): FORCE
 	$(MAKE) -C $(@D)

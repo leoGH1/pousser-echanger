@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   selection_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:14:17 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/10 16:49:15 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:03:14 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	get_min_position(t_stack *a)
 	t_node	*current;
 	int		i;
 	int		pos;
-	int		min;
+	int		 min;
 
 	current = a->top;
 	i = 0;

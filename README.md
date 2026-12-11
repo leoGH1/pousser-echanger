@@ -62,9 +62,9 @@ The remaining elements in B move up.
  STACK A   STACK B       pa       STACK A   STACK B
  -------   -------       ↓        -------   -------
     3         5       ───────►       5         6
-    1         6                      3         7
-    4         7                      1
-              8                      4
+    1         6                      3         
+    4                                1         
+                                     4 
 ```
 
 ### `pb` — Push from A to B
@@ -79,7 +79,7 @@ Take the first element at the top of stack A and put it at the top of stack B.
     3         7       ───────►       1         3
     1         5                      4         7
     4         8                                5
-    2                                          8
+                                               8
 ```
 
 ## 3. Rotate operations
@@ -136,7 +136,7 @@ The last element becomes the first element.
 ```text
    STACK A         rra          STACK A
    -------          ↓           -------
-      3          ───────►          2
+      3          ───────►           2
       1                             3
       4                             1
       2                             4
@@ -149,7 +149,7 @@ Same as `rra`, but operates on stack B.
 ```text
    STACK B         rrb          STACK B
    -------          ↓           -------
-      3          ───────►          2
+      3          ───────►           2
       1                             3
       4                             1
       2                             4
@@ -236,9 +236,23 @@ $> make fclean
 
 ## Additionnal
 
-You can use this project to generate random sequences of numbers to try out the different algorithms and check the robustness of the adaptative algorithm ([python number generator](https://github.com/Rixda9/push_swap__num_generator)).
+### Algorithms Explanation
 
-### Algorithms Explaination
+#### <u>Selection sort</u>:
 
-#### <u>Selection</u> 
+We iterate through stack A and search for the current min.
+As we find the current min, we check the shortest path to push it to the top of the stack A \
+(**note:** we check the position of the min in the stack, divide the stack's size by 2, and if min is < than the result, we know it's closer to the top, so we will push it to the top using `ra`'s; otherwise, we push it using `rra`'s).
 
+When the min is on the top, we push it to B, and we repeat the process until the stack A is either sorted or empty.
+At the end, we push everything from B to A, and voilà.
+
+#### <u>Chunk-based sort</u>
+
+For this one, we first assign an index to each member of the stack to make the later process easier. Then, we divide the size of the stack by its square root. Using that, we calculate a semi-optimal number of chunks and count for each chunk. We then start by pushing every member of the stack A with an index that is lower than the current threshold (e.g., index of 3, threshold of 4). Then, after we have pushed everything that is lower than the current threshold, we increase it and continue the process until A is empty. Then finally, like in the selection sort, we also search for the shortest path to the top and use the corresponding instruction. \
+See note in selection sort. \
+And when the current max number is at the top, we push it to A and repeat until the stack B is empty.
+
+#### <u>Radix sort (LSD)</u>
+
+For the radix, we also assign an index like in the chunk-based sort. We then check how many bits we will need for the sorting by counting how many times we can bit-shift the biggest index. Then, when this is done, we loop through the list, and for each number, we first check the least significant bit (LSD), and if it's 0, we push it to B using `pb`; otherwise, we put it at the bottom using `ra`. After the first loop is done, we push everything back to A. Then, we do that all over again, but this time, bit-shifting until the 2nd bit to the right, and so on. All this will make it so that, loop after loop, the stack will get sorted.

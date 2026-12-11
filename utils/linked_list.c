@@ -6,7 +6,7 @@
 /*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 17:44:24 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/11 16:16:37 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:45:16 by tpourcel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,19 +64,3 @@ void	ft_stack_clear(t_stack *stack)
 	stack->bottom = NULL;
 	stack->size = 0;
 }
-
-// void	free_nodes(t_stack *stack)
-// {
-// 	t_node	*temp;
-// 	t_node	*prev;
-
-// 	if (!stack)
-// 		return ;
-// 	temp = stack->bottom;
-// 	while (temp->prev)
-// 	{
-// 		prev = temp->prev;
-// 		free(temp);
-// 		temp = prev;
-// 	}
-// }

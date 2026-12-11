@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helpers.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 18:36:35 by tpourcel          #+#    #+#             */
-/*   Updated: 2026/12/10 15:47:52 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:58:21 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@ void	free_split(char **split)
 {
 	int	i;
 
+	i = 0;
 	if (!split)
 		return ;
-	i = 0;
 	while (split[i])
 	{
 		free(split[i]);
@@ -82,7 +82,10 @@ int	append_new(t_stack *stack, char *arg)
 			return (free_split(split), 0);
 		new = ft_new_node(0, val);
 		if (!new)
+		{
+			free_nodes(stack);
 			return (free_split(split), 0);
+		}
 		ft_stack_addback(stack, new);
 		i++;
 	}

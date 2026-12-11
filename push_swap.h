@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tpourcel <tpourcel@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: lediogo <lediogo@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:14:00 by lediogo           #+#    #+#             */
-/*   Updated: 2026/12/10 15:53:10 by tpourcel         ###   ########.fr       */
+/*   Updated: 2026/12/11 15:56:17 by lediogo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,6 @@ typedef enum e_ope
 	RRR
 }			t_ope;
 
-
 // instructions
 void	push(t_stack *src, t_stack *dst);
 void	swap(t_stack *x);
@@ -110,6 +109,7 @@ void	chunk_based_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	radix_sort(t_stack *a, t_stack *b, t_bench *bench);
 void	adaptive(t_stack *a, t_stack *b, t_bench *bench);
 double	get_disorder(t_stack *s);
+int		ft_sqrt(int n);
 
 // benchmark
 void	ft_print_bench(t_bench *bench);
@@ -129,6 +129,7 @@ int		get_min_position(t_stack *a);
 t_node	*ft_new_node(int index, int value);
 void	ft_stack_addback(t_stack *stack, t_node *node);
 void	ft_stack_clear(t_stack *stack);
+void	free_nodes(t_stack *stack);
 
 // parsing
 int		parse_int(const char *s, int *out);
